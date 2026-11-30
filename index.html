@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NANDHA KISHORE — Portfolio</title>
+  <meta name="description" content="Nandha Kishore A — Software Developer, Web Developer & Creative Editor. Neon Green + White futuristic digital portfolio." />
+
+  <!-- Google Fonts: Bricolage Grotesque, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-loading">
+  <!-- 2. SPOTIFY PALETTE CIRCLE MASK PRELOADER -->
+  <div class="circle-preloader" id="circle-preloader" aria-hidden="true">
+    <div class="preloader-neon-core" id="preloader-neon-core"></div>
+    <div class="preloader-neon-rim" id="preloader-neon-rim"></div>
+    <svg class="preloader-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <defs>
+        <mask id="neon-circle-mask">
+          <rect width="100%" height="100%" fill="white" />
+          <circle id="mask-hole" cx="50" cy="50" r="0" fill="black" />
+        </mask>
+      </defs>
+      <rect width="100%" height="100%" fill="#191414" mask="url(#neon-circle-mask)" />
+    </svg>
+  </div>
+
+  <!-- Global Top Scroll Progress Bar -->
+  <div class="scroll-progress-line" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- 5. MINIMAL FLOATING NAVIGATION BAR (INITIALLY HIDDEN, REVEALED AFTER HERO) -->
+  <header class="floating-header" id="floating-header">
+    <nav class="nav-bar" aria-label="Primary Navigation">
+      <a href="#home" class="nav-logo magnetic-target" aria-label="Nandha Kishore Home">
+        NK<span class="neon-accent">.</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li class="nav-indicator" id="nav-indicator" aria-hidden="true"></li>
+        <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <button
+        class="nav-toggle magnetic-target"
+        id="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <ul class="mobile-nav-links">
+        <li><a href="#home" class="mobile-nav-link" data-section="home">Home</a></li>
+        <li><a href="#about" class="mobile-nav-link" data-section="about">About</a></li>
+        <li><a href="#skills" class="mobile-nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="mobile-nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#contact" class="mobile-nav-link" data-section="contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3. HERO SECTION: SCRAMBLE TYPOGRAPHY REVEAL (NAME ONLY) -->
+    <section id="home" class="hero-section" aria-label="Hero">
+      <div class="hero-wrapper">
+        <div class="hero-name-container" id="hero-name-wrap">
+          <h1 class="hero-name" id="hero-name" aria-label="NANDHA KISHORE">
+            <span class="hero-word" id="hero-word-1" data-target="NANDHA">NANDHA</span>
+            <span class="hero-word" id="hero-word-2" data-target="KISHORE">KISHORE</span>
+          </h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROFILE IMAGE: CINEMATIC FULL-SCREEN NATURAL PORTRAIT REVEAL (NO CARDS, NO BOXES) -->
+    <section id="portrait" class="hero-fullscreen-portrait" aria-label="Portrait Reveal">
+      <div class="portrait-viewport-natural">
+        <img
+          src="images/profile.jpg"
+          alt="Nandha Kishore A"
+          class="portrait-natural-img"
+          id="portrait-full-image"
+          loading="eager"
+        />
+      </div>
+    </section>
+
+    <!-- STICKY STACKING CARDS SECTION (GSAP SCROLLTRIGGER + NEON ACCENTS) -->
+    <section id="capabilities" class="stacking-section" aria-label="Core Capabilities">
+      <div class="stacking-pin-wrapper">
+        <div class="stacking-top-bar">
+          <div class="stacking-meta">
+            <span class="mono-badge">CAPABILITIES</span>
+            <h2 class="stacking-title">CORE FOCUS</h2>
+          </div>
+          <div class="stacking-progress-box">
+            <span class="stacking-counter"><strong id="stack-counter-num">01</strong> / 05</span>
+            <div class="stacking-track">
+              <div class="stacking-bar" id="stack-progress-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-viewport">
+          <!-- CARD 1: WEB DEVELOPMENT (Black background / Neon Tag) -->
+          <article class="stack-card card-mono-dark" data-card-index="1">
+            <div class="card-inner">
+              <div class="card-header-row">
+                <span class="card-num">01</span>
+                <span class="card-pill">ENGINEERING</span>
+              </div>
+              <div class="card-content-area">
+                <h3 class="card-heading">WEB DEVELOPMENT</h3>
+                <p class="card-description">
+                  Building modern, responsive and user-friendly websites.
+                </p>
+              </div>
+              <div class="card-footer-row">
+                <span class="card-mono-tag">HTML &bull; CSS &bull; Modern Web</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2: SOFTWARE DEVELOPMENT (White background / Black & Neon Tag) -->
+          <article class="stack-card card-mono-light" data-card-index="2">
+            <div class="card-inner">
+              <div class="card-header-row">
+                <span class="card-num">02</span>
+                <span class="card-pill">APPLICATIONS</span>
+              </div>
+              <div class="card-content-area">
+                <h3 class="card-heading">SOFTWARE DEVELOPMENT</h3>
+                <p class="card-description">
+                  Developing practical applications using Python, Java and SQL.
+                </p>
+              </div>
+              <div class="card-footer-row">
+                <span class="card-mono-tag">Python &bull; Java &bull; SQL</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3: AI & MACHINE LEARNING (Black background / Neon Tag) -->
+          <article class="stack-card card-mono-dark" data-card-index="3">
+            <div class="card-inner">
+              <div class="card-header-row">
+                <span class="card-num">03</span>
+                <span class="card-pill">INTELLIGENCE</span>
+              </div>
+              <div class="card-content-area">
+                <h3 class="card-heading">AI &amp; MACHINE LEARNING</h3>
+                <p class="card-description">
+                  Exploring intelligent systems, computer vision and automation.
+                </p>
+              </div>
+              <div class="card-footer-row">
+                <span class="card-mono-tag">Scikit-learn &bull; OpenCV &bull; MediaPipe</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 4: DESIGN & PHOTO EDITING (White background / Black & Neon Tag) -->
+          <article class="stack-card card-mono-light" data-card-index="4">
+            <div class="card-inner">
+              <div class="card-header-row">
+                <span class="card-num">04</span>
+                <span class="card-pill">VISUAL ARTS</span>
+              </div>
+              <div class="card-content-area">
+                <h3 class="card-heading">DESIGN &amp; PHOTO EDITING</h3>
+                <p class="card-description">
+                  Creating professional posters, graphic designs and visual compositions.
+                </p>
+              </div>
+              <div class="card-footer-row">
+                <span class="card-mono-tag">Poster Design &bull; Retouching &bull; Layout</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 5: VIDEO EDITING (Black background / Neon Tag) -->
+          <article class="stack-card card-mono-dark" data-card-index="5">
+            <div class="card-inner">
+              <div class="card-header-row">
+                <span class="card-num">05</span>
+                <span class="card-pill">CINEMATICS</span>
+              </div>
+              <div class="card-content-area">
+                <h3 class="card-heading">VIDEO EDITING</h3>
+                <p class="card-description">
+                  Crafting engaging videos with cinematic editing and storytelling.
+                </p>
+              </div>
+              <div class="card-footer-row">
+                <span class="card-mono-tag">Colour Grading &bull; Transitions &bull; Narrative</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="editorial-section about-section">
+      <div class="section-container">
+        <div class="section-headline-wrap reveal-item">
+          <span class="section-kicker">01 / PERSPECTIVE</span>
+          <h2 class="editorial-heading">BEYOND THE CODE.</h2>
+        </div>
+
+        <div class="about-editorial-grid">
+          <div class="about-text-column reveal-item">
+            <p class="editorial-body-large">
+              I'm Nandha Kishore, an aspiring Software Engineer pursuing Computer and Communication Engineering at V.S.B. Engineering College, Karur. I enjoy programming, building applications, developing websites and exploring creative digital media. I combine technology and creativity to transform ideas into meaningful digital experiences.
+            </p>
+          </div>
+
+          <aside class="about-data-column reveal-item">
+            <div class="data-block">
+              <span class="data-label">STUDIES</span>
+              <p class="data-main">B.E. Computer &amp; Communication Engineering</p>
+              <p class="data-sub">V.S.B. Engineering College, Karur (2022–2026)</p>
+            </div>
+            <div class="data-block">
+              <span class="data-label">LOCATION</span>
+              <p class="data-main">Tiruppur, Tamil Nadu, India</p>
+              <p class="data-sub">Open to global &amp; remote collaborations</p>
+            </div>
+            <div class="data-block">
+              <span class="data-label">PHILOSOPHY</span>
+              <p class="data-main">Engineering Rigor &bull; Creative Vision</p>
+              <p class="data-sub">Merging robust algorithmic foundations with high-impact aesthetics</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="editorial-section skills-section">
+      <div class="section-container">
+        <div class="section-headline-wrap reveal-item">
+          <span class="section-kicker">02 / CAPABILITIES</span>
+          <h2 class="editorial-heading">TECHNICAL &amp; CREATIVE STACK</h2>
+        </div>
+
+        <div class="skills-editorial-grid">
+          <!-- Programming -->
+          <div class="skill-category-card reveal-item">
+            <div class="skill-cat-header">
+              <span class="cat-index">01</span>
+              <h3>Programming</h3>
+            </div>
+            <div class="skill-token-list">
+              <span class="skill-token magnetic-target">Python</span>
+              <span class="skill-token magnetic-target">Java</span>
+              <span class="skill-token magnetic-target">SQL</span>
+            </div>
+          </div>
+
+          <!-- Web -->
+          <div class="skill-category-card reveal-item">
+            <div class="skill-cat-header">
+              <span class="cat-index">02</span>
+              <h3>Web Development</h3>
+            </div>
+            <div class="skill-token-list">
+              <span class="skill-token magnetic-target">HTML</span>
+              <span class="skill-token magnetic-target">CSS</span>
+            </div>
+          </div>
+
+          <!-- Libraries -->
+          <div class="skill-category-card reveal-item">
+            <div class="skill-cat-header">
+              <span class="cat-index">03</span>
+              <h3>Libraries &amp; Frameworks</h3>
+            </div>
+            <div class="skill-token-list">
+              <span class="skill-token magnetic-target">NumPy</span>
+              <span class="skill-token magnetic-target">Pandas</span>
+              <span class="skill-token magnetic-target">Matplotlib</span>
+              <span class="skill-token magnetic-target">Scikit-learn</span>
+              <span class="skill-token magnetic-target">OpenCV</span>
+              <span class="skill-token magnetic-target">MediaPipe</span>
+            </div>
+          </div>
+
+          <!-- Tools -->
+          <div class="skill-category-card reveal-item">
+            <div class="skill-cat-header">
+              <span class="cat-index">04</span>
+              <h3>Tools</h3>
+            </div>
+            <div class="skill-token-list">
+              <span class="skill-token magnetic-target">Git</span>
+              <span class="skill-token magnetic-target">GitHub</span>
+              <span class="skill-token magnetic-target">Excel</span>
+              <span class="skill-token magnetic-target">Canvas</span>
+            </div>
+          </div>
+
+          <!-- Creative -->
+          <div class="skill-category-card full-width-card reveal-item">
+            <div class="skill-cat-header">
+              <span class="cat-index">05</span>
+              <h3>Creative Skills</h3>
+            </div>
+            <div class="skill-token-list">
+              <span class="skill-token magnetic-target">Website Development</span>
+              <span class="skill-token magnetic-target">Poster Design</span>
+              <span class="skill-token magnetic-target">Photo Editing</span>
+              <span class="skill-token magnetic-target">Video Editing</span>
+              <span class="skill-token magnetic-target">Colour Grading</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 & 7. PROJECTS SECTION: INFINITE CAROUSEL WITH PHOTOS -->
+    <section id="projects" class="editorial-section projects-section">
+      <div class="section-container">
+        <div class="section-headline-wrap reveal-item projects-header-flex">
+          <div>
+            <span class="section-kicker">03 / CODEWORKS</span>
+            <h2 class="editorial-heading">FEATURED PROJECTS</h2>
+          </div>
+          <div class="carousel-nav-controls" aria-label="Carousel navigation">
+            <button class="carousel-nav-btn prev-btn magnetic-target" id="carousel-prev" type="button" aria-label="Previous project">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button class="carousel-nav-btn next-btn magnetic-target" id="carousel-next" type="button" aria-label="Next project">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Infinite Continuous Carousel -->
+      <div class="projects-infinite-carousel-container" id="projects-carousel">
+        <div class="carousel-edge-fade fade-left" aria-hidden="true"></div>
+        <div class="carousel-edge-fade fade-right" aria-hidden="true"></div>
+
+        <div class="infinite-carousel-track" id="infinite-carousel-track">
+          <!-- 12 Cards (3 sets of photos 1-4 for seamless infinite looping) -->
+          <!-- SET 1 -->
+          <article class="carousel-project-card" data-preview="photos/one.jpg" data-title="PROJECT 01" data-subtitle="CREATIVE COMPUTING &bull; DESIGN" tabindex="0">
+            <div class="carousel-media-frame">
+              <img src="photos/one.jpg" alt="Featured Project 01" loading="lazy" class="carousel-project-img" />
+              <button type="button" class="project-action-btn magnetic-target" data-preview="photos/one.jpg" data-title="PROJECT 01" data-subtitle="CREATIVE COMPUTING &bull; DESIGN" aria-label="View project preview">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+              </button>
+              <div class="carousel-card-overlay">
+                <div class="carousel-card-meta">
+                  <span class="carousel-card-tag">PROJECT 01</span>
+                  <h3 class="carousel-card-title">EDITORIAL CONCEPT</h3>
+                  <p class="carousel-card-sub">Visual Identity &bull; Digital Art</p>
+                </div>
+                <span class="carousel-expand-pill">Expand &nearr;</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="carousel-project-card" data-preview="photos/two.jpg" data-title="PROJECT 02" data-subtitle="DIGITAL BRAND ATELIER" tabindex="0">
+            <div class="carousel-media-frame">
+              <img src="photos/two.jpg" alt="Featured Project 02" loading="lazy" class="carousel-project-img" />
+              <button type="button" class="project-action-btn magnetic-target" data-preview="photos/two.jpg" data-title="PROJECT 02" data-subtitle="DIGITAL BRAND ATELIER" aria-label="View project preview">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+              </button>
+              <div class="carousel-card-overlay">
+                <div class="carousel-card-meta">
+                  <span class="carousel-card-tag">PROJECT 02</span>
+                  <h3 class="carousel-card-title">CREATIVE PRODUCTION</h3>
+                  <p class="carousel-card-sub">Poster Design &bull; Identity</p>
+                </div>
+                <span class="carousel-expand-pill">Expand &nearr;</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="carousel-project-card" data-preview="photos/three.jpg" data-title="PROJECT 03" data-subtitle="CINEMATIC DIRECTION" tabindex="0">
+            <div class="carousel-media-frame">
+              <img src="photos/three.jpg" alt="Featured Project 03" loading="lazy" class="carousel-project-img" />
+              <button type="button" class="project-action-btn magnetic-target" data-preview="photos/three.jpg" data-title="PROJECT 03" data-subtitle="CINEMATIC DIRECTION" aria-label="View project preview">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+              </button>
+              <div class="carousel-card-overlay">
+                <div class="carousel-card-meta">
+                  <span class="carousel-card-tag">PROJECT 03</span>
+                  <h3 class="carousel-card-title">CINEMATIC DIRECTION</h3>
+                  <p class="carousel-card-sub">Editorial Production &bull; Art Direction</p>
+                </div>
+                <span class="carousel-expand-pill">Expand &nearr;</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="carousel-project-card" data-preview="photos/four.jpg" data-title="PROJECT 04" data-subtitle="MODERN VISUAL SYSTEMS" tabindex="0">
+            <div class="carousel-media-frame">
+              <img src="photos/four.jpg" alt="Featured Project 04" loading="lazy" class="carousel-project-img" />
+              <button type="button" class="project-action-btn magnetic-target" data-preview="photos/four.jpg" data-title="PROJECT 04" data-subtitle="MODERN VISUAL SYSTEMS" aria-label="View project preview">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+              </button>
+              <div class="carousel-card-overlay">
+                <div class="carousel-card-meta">
+                  <span class="carousel-card-tag">PROJECT 04</span>
+                  <h3 class="carousel-card-title">MODERN ATELIER</h3>
+                  <p class="carousel-card-sub">Composition &bull; Visual Systems</p>
+                </div>
+                <span class="carousel-expand-pill">Expand &nearr;</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- SET 2 -->
+          <article class="carousel-project-card" data-preview="photos/one.jpg" data-title="PROJECT 01" data-subtitle="CREATIVE COMPUTING &bull; DESIGN" tabindex="0">
+            <div class="carousel-media-frame">
+              <img src="photos/one.jpg" alt="Featured Project 01" loading="lazy" class="carousel-project-img" />
+              <button type="button" class="project-action-btn magnetic-target" data-preview="photos/one.jpg" data-title="PROJECT 01" data-subtitle="CREATIVE COMPUTING &bull; DESIGN" aria-label="View project preview">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+              </button>
+              <div class="carousel-card-overlay">
+                <div class="carousel-card-meta">
+                  <span class="carousel-card-tag">PROJECT 01</span>
+                  <h3 class="carousel-card-title">EDITORIAL CONCEPT</h3>
+                  <p class="carousel-card-sub">Visual Identity &bull; Digital Art</p>
+                </div>
+                <span class="carousel-expand-pill">Expand &nearr;</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="carousel-project-card" data-preview="photos/two.jpg" data-title="PROJECT 02" data-subtitle="DIGITAL BRAND ATELIER" tabindex="0">
+            <div class="carousel-media-frame">
+              <img src="photos/two.jpg" alt="Featured Project 02" loading="lazy" class="carousel-project-img" />
+              <button type="button" class="project-action-btn magnetic-target" data-preview="photos/two.jpg" data-title="PROJECT 02" data-subtitle="DIGITAL BRAND ATELIER" aria-label="View project preview">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+              </button>
+              <div class="carousel-card-overlay">
+                <div class="carousel-card-meta">
+                  <span class="carousel-card-tag">PROJECT 02</span>
+                  <h3 class="carousel-card-title">CREATIVE PRODUCTION</h3>
+                  <p class="carousel-card-sub">Poster Design &bull; Identity</p>
+                </div>
+                <span class="carousel-expand-pill">Expand &nearr;</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="carousel-project-card" data-preview="photos/three.jpg" data-title="PROJECT 03" data-subtitle="CINEMATIC DIRECTION" tabindex="0">
+            <div class="carousel-media-frame">
+              <img src="photos/three.jpg" alt="Featured Project 03" loading="lazy" class="carousel-project-img" />
+              <button type="button" class="project-action-btn magnetic-target" data-preview="photos/three.jpg" data-title="PROJECT 03" data-subtitle="CINEMATIC DIRECTION" aria-label="View project preview">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+              </button>
+              <div class="carousel-card-overlay">
+                <div class="carousel-card-meta">
+                  <span class="carousel-card-tag">PROJECT 03</span>
+                  <h3 class="carousel-card-title">CINEMATIC DIRECTION</h3>
+                  <p class="carousel-card-sub">Editorial Production &bull; Art Direction</p>
+                </div>
+                <span class="carousel-expand-pill">Expand &nearr;</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="carousel-project-card" data-preview="photos/four.jpg" data-title="PROJECT 04" data-subtitle="MODERN VISUAL SYSTEMS" tabindex="0">
+            <div class="carousel-media-frame">
+              <img src="photos/four.jpg" alt="Featured Project 04" loading="lazy" class="carousel-project-img" />
+              <button type="button" class="project-action-btn magnetic-target" data-preview="photos/four.jpg" data-title="PROJECT 04" data-subtitle="MODERN VISUAL SYSTEMS" aria-label="View project preview">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+              </button>
+              <div class="carousel-card-overlay">
+                <div class="carousel-card-meta">
+                  <span class="carousel-card-tag">PROJECT 04</span>
+                  <h3 class="carousel-card-title">MODERN ATELIER</h3>
+                  <p class="carousel-card-sub">Composition &bull; Visual Systems</p>
+                </div>
+                <span class="carousel-expand-pill">Expand &nearr;</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- SET 3 -->
+          <article class="carousel-project-card" data-preview="photos/one.jpg" data-title="PROJECT 01" data-subtitle="CREATIVE COMPUTING &bull; DESIGN" tabindex="0">
+            <div class="carousel-media-frame">
+              <img src="photos/one.jpg" alt="Featured Project 01" loading="lazy" class="carousel-project-img" />
+              <button type="button" class="project-action-btn magnetic-target" data-preview="photos/one.jpg" data-title="PROJECT 01" data-subtitle="CREATIVE COMPUTING &bull; DESIGN" aria-label="View project preview">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+              </button>
+              <div class="carousel-card-overlay">
+                <div class="carousel-card-meta">
+                  <span class="carousel-card-tag">PROJECT 01</span>
+                  <h3 class="carousel-card-title">EDITORIAL CONCEPT</h3>
+                  <p class="carousel-card-sub">Visual Identity &bull; Digital Art</p>
+                </div>
+                <span class="carousel-expand-pill">Expand &nearr;</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="carousel-project-card" data-preview="photos/two.jpg" data-title="PROJECT 02" data-subtitle="DIGITAL BRAND ATELIER" tabindex="0">
+            <div class="carousel-media-frame">
+              <img src="photos/two.jpg" alt="Featured Project 02" loading="lazy" class="carousel-project-img" />
+              <button type="button" class="project-action-btn magnetic-target" data-preview="photos/two.jpg" data-title="PROJECT 02" data-subtitle="DIGITAL BRAND ATELIER" aria-label="View project preview">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+              </button>
+              <div class="carousel-card-overlay">
+                <div class="carousel-card-meta">
+                  <span class="carousel-card-tag">PROJECT 02</span>
+                  <h3 class="carousel-card-title">CREATIVE PRODUCTION</h3>
+                  <p class="carousel-card-sub">Poster Design &bull; Identity</p>
+                </div>
+                <span class="carousel-expand-pill">Expand &nearr;</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="carousel-project-card" data-preview="photos/three.jpg" data-title="PROJECT 03" data-subtitle="CINEMATIC DIRECTION" tabindex="0">
+            <div class="carousel-media-frame">
+              <img src="photos/three.jpg" alt="Featured Project 03" loading="lazy" class="carousel-project-img" />
+              <button type="button" class="project-action-btn magnetic-target" data-preview="photos/three.jpg" data-title="PROJECT 03" data-subtitle="CINEMATIC DIRECTION" aria-label="View project preview">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+              </button>
+              <div class="carousel-card-overlay">
+                <div class="carousel-card-meta">
+                  <span class="carousel-card-tag">PROJECT 03</span>
+                  <h3 class="carousel-card-title">CINEMATIC DIRECTION</h3>
+                  <p class="carousel-card-sub">Editorial Production &bull; Art Direction</p>
+                </div>
+                <span class="carousel-expand-pill">Expand &nearr;</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="carousel-project-card" data-preview="photos/four.jpg" data-title="PROJECT 04" data-subtitle="MODERN VISUAL SYSTEMS" tabindex="0">
+            <div class="carousel-media-frame">
+              <img src="photos/four.jpg" alt="Featured Project 04" loading="lazy" class="carousel-project-img" />
+              <button type="button" class="project-action-btn magnetic-target" data-preview="photos/four.jpg" data-title="PROJECT 04" data-subtitle="MODERN VISUAL SYSTEMS" aria-label="View project preview">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+              </button>
+              <div class="carousel-card-overlay">
+                <div class="carousel-card-meta">
+                  <span class="carousel-card-tag">PROJECT 04</span>
+                  <h3 class="carousel-card-title">MODERN ATELIER</h3>
+                  <p class="carousel-card-sub">Composition &bull; Visual Systems</p>
+                </div>
+                <span class="carousel-expand-pill">Expand &nearr;</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION -->
+    <section class="editorial-section timeline-section">
+      <div class="section-container">
+        <div class="section-headline-wrap reveal-item">
+          <span class="section-kicker">04 / TRAJECTORY</span>
+          <h2 class="editorial-heading">EXPERIENCE &amp; EDUCATION</h2>
+        </div>
+
+        <div class="timeline-two-col">
+          <!-- Experience -->
+          <div class="timeline-column reveal-item">
+            <h3 class="col-title">Experience</h3>
+            <div class="mono-timeline">
+              <div class="mono-timeline-entry">
+                <span class="entry-date">September 2023</span>
+                <h4 class="entry-role">ARTIFICIAL INTELLIGENCE INTERN</h4>
+                <p class="entry-company">Marcello Tech, Trichy</p>
+                <p class="entry-desc">
+                  Worked with Python libraries including NumPy, Pandas and Scikit-learn. Gained practical exposure to AI and Machine Learning tasks.
+                </p>
+              </div>
+
+              <div class="mono-timeline-entry">
+                <span class="entry-date">February 2024</span>
+                <h4 class="entry-role">JAVA DEVELOPER INTERN</h4>
+                <p class="entry-company">Litz Tech, Coimbatore</p>
+                <p class="entry-desc">
+                  Gained practical experience developing and working with Java programs.
+                </p>
+              </div>
+
+              <div class="mono-timeline-entry">
+                <span class="entry-date">Chennai</span>
+                <h4 class="entry-role">RENAULT GROUP</h4>
+                <p class="entry-company">Role: Trim &amp; Chassis</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education & Certification -->
+          <div class="timeline-column reveal-item">
+            <h3 class="col-title">Education &amp; Credentials</h3>
+            <div class="mono-timeline">
+              <div class="mono-timeline-entry">
+                <span class="entry-date">2022–2026</span>
+                <h4 class="entry-role">B.E. Computer and Communication Engineering</h4>
+                <p class="entry-company">V.S.B. Engineering College, Karur</p>
+              </div>
+
+              <div class="mono-timeline-entry">
+                <span class="entry-date">Certification</span>
+                <h4 class="entry-role">Python Certification</h4>
+                <p class="entry-company">Infosys Springboard</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="editorial-section contact-section">
+      <div class="section-container">
+        <div class="contact-editorial-layout">
+          <div class="contact-lead-side reveal-item">
+            <span class="section-kicker">05 / COLLABORATE</span>
+            <h2 class="editorial-heading contact-heading">LET'S CREATE SOMETHING.</h2>
+
+            <div class="contact-details-block">
+              <div class="mono-detail-item">
+                <span class="detail-label">EMAIL</span>
+                <a href="mailto:nandhakishoremns@gmail.com" class="detail-link magnetic-target">
+                  nandhakishoremns@gmail.com
+                </a>
+              </div>
+
+              <div class="mono-detail-item">
+                <span class="detail-label">PHONE</span>
+                <a href="tel:+919342719644" class="detail-link magnetic-target">
+                  +91 93427 19644
+                </a>
+              </div>
+
+              <div class="mono-detail-item">
+                <span class="detail-label">LINKEDIN</span>
+                <a
+                  href="https://linkedin.com/in/nandha-kishore-398a3b321"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="detail-link magnetic-target"
+                >
+                  linkedin.com/in/nandha-kishore-398a3b321 &nearr;
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-btn-row">
+              <a
+                href="https://wa.me/919342719644?text=Hi%20Nandha%20Kishore%2C%20I%20would%20like%20to%20connect%20and%20discuss%20a%20project."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-neon-solid magnetic-target"
+              >
+                WhatsApp Chat &nearr;
+              </a>
+              <a href="mailto:nandhakishoremns@gmail.com" class="btn-neon-outline magnetic-target">Email Me</a>
+              <a href="tel:+919342719644" class="btn-neon-outline magnetic-target">Call Me</a>
+              <a
+                href="https://linkedin.com/in/nandha-kishore-398a3b321"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-neon-outline magnetic-target"
+              >
+                LinkedIn Profile &nearr;
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-form-side reveal-item">
+            <form id="contact-form" class="mono-form" novalidate>
+              <div class="input-cell">
+                <label for="name">NAME</label>
+                <input type="text" id="name" name="name" placeholder="Your Name" required />
+              </div>
+
+              <div class="input-cell">
+                <label for="email">EMAIL</label>
+                <input type="email" id="email" name="email" placeholder="email@address.com" required />
+              </div>
+
+              <div class="input-cell">
+                <label for="subject">PROJECT INQUIRY / TOPIC</label>
+                <input type="text" id="subject" name="subject" placeholder="What are you building or designing?" required />
+              </div>
+
+              <div class="input-cell">
+                <label for="message">MESSAGE / ASSET DESCRIPTION</label>
+                <textarea id="message" name="message" rows="4" placeholder="Describe your project, requirements, or image/video details..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn-neon-solid btn-block magnetic-target">
+                Send Message via WhatsApp &rarr;
+              </button>
+
+              <p class="form-feedback" id="form-status" role="status" aria-live="polite">
+                Submitting opens the official WhatsApp API to deliver your message &amp; lets you share project images/files directly with Nandha Kishore.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="editorial-footer">
+    <div class="section-container footer-flex">
+      <div class="footer-left">
+        <a href="#home" class="footer-logo magnetic-target">NK<span class="neon-accent">.</span></a>
+        <p class="footer-brand-title">NANDHA KISHORE A.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="#home" class="footer-link magnetic-target">Home</a>
+        <a href="#about" class="footer-link magnetic-target">About</a>
+        <a href="#skills" class="footer-link magnetic-target">Skills</a>
+        <a href="#projects" class="footer-link magnetic-target">Projects</a>
+        <a href="#contact" class="footer-link magnetic-target">Contact</a>
+        <a
+          href="https://linkedin.com/in/nandha-kishore-398a3b321"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link magnetic-target"
+        >
+          LinkedIn &nearr;
+        </a>
+      </nav>
+    </div>
+
+    <div class="section-container footer-bottom-line">
+      <p>&copy; 2026 Nandha Kishore A. All Rights Reserved. Spotify Green &bull; White Edition.</p>
+      <button type="button" class="back-to-top-btn magnetic-target" id="back-to-top" aria-label="Back to top">
+        <span>Back to Top</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- FULLSCREEN LIGHTBOX PREVIEW (IMAGE & VIDEO) -->
+  <div class="mono-lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Artwork Preview">
+    <button class="lightbox-close-btn magnetic-target" id="lightbox-close" type="button" aria-label="Close preview">&times;</button>
+    <div class="lightbox-render-container" id="lightbox-content"></div>
+    <div class="lightbox-details-bar">
+      <span id="lightbox-subtitle" class="lb-sub"></span>
+      <h3 id="lightbox-title" class="lb-title"></h3>
+    </div>
+  </div>
+
+  <!-- CDN Scripts: GSAP + ScrollTrigger + Lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
