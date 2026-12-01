@@ -357,6 +357,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Auto-close mobile drawer on desktop resize & refresh layout
+  window.addEventListener(
+    'resize',
+    () => {
+      if (window.innerWidth > 1024) {
+        closeMobileMenu();
+      }
+      if (typeof ScrollTrigger !== 'undefined') {
+        ScrollTrigger.refresh();
+      }
+    },
+    { passive: true }
+  );
+
   // Section Observer for Active Navigation
   const observedSections = document.querySelectorAll('section[id]');
   if ('IntersectionObserver' in window && observedSections.length) {
@@ -499,7 +513,7 @@ document.addEventListener('DOMContentLoaded', () => {
           stackCards[prev],
           {
             scale: 1 - depth * 0.045,
-            y: -depth * 16,
+            y: () => (window.innerWidth <= 768 ? -depth * 8 : -depth * 16),
             opacity: Math.max(0.35, 1 - depth * 0.18),
             duration: 1,
             ease: 'power2.out',
@@ -602,6 +616,63 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       });
     }
+
+    // Touch swipe gesture navigation for mobile & tablet screens
+    let touchStartX = 0;
+    let touchDeltaX = 0;
+    let isTouchSwiping = false;
+
+    carouselTrack.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.touches[0].clientX;
+        touchDeltaX = 0;
+        isTouchSwiping = true;
+        carouselTween.pause();
+      },
+      { passive: true }
+    );
+
+    carouselTrack.addEventListener(
+      'touchmove',
+      (e) => {
+        if (!isTouchSwiping) return;
+        touchDeltaX = e.touches[0].clientX - touchStartX;
+      },
+      { passive: true }
+    );
+
+    carouselTrack.addEventListener(
+      'touchend',
+      () => {
+        if (!isTouchSwiping) return;
+        isTouchSwiping = false;
+
+        // 35px threshold for deliberate swipe
+        if (Math.abs(touchDeltaX) > 35) {
+          if (touchDeltaX < 0) {
+            // Swiped left -> advance forward
+            gsap.to(carouselTween, {
+              totalTime: carouselTween.totalTime() + 2.2,
+              duration: 0.55,
+              ease: 'power2.out',
+              onComplete: () => carouselTween.play(),
+            });
+          } else {
+            // Swiped right -> go backward
+            gsap.to(carouselTween, {
+              totalTime: carouselTween.totalTime() - 2.2,
+              duration: 0.55,
+              ease: 'power2.out',
+              onComplete: () => carouselTween.play(),
+            });
+          }
+        } else {
+          carouselTween.play();
+        }
+      },
+      { passive: true }
+    );
   }
 
   // Card click & Action Button click -> Open Fullscreen Lightbox Preview
