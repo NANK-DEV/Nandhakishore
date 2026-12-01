@@ -14,10 +14,12 @@
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // Register GSAP plugins
+  // Register GSAP plugins & stabilize iOS Safari address bar resize behavior
   if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
   }
 
   // --------------------------------------------------------------------------
@@ -232,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // --------------------------------------------------------------------------
   // 4. MAGNETIC BUTTON MICRO-INTERACTIONS (WITHOUT MOUSE FOLLOWER)
   // --------------------------------------------------------------------------
-  if (!isTouchDevice) {
+  if (!isTouchDevice && supportsHover) {
     const magneticTargets = document.querySelectorAll('.magnetic-target');
     magneticTargets.forEach((target) => {
       target.addEventListener('mousemove', (e) => {
@@ -357,19 +359,33 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Auto-close mobile drawer on desktop resize & refresh layout
+  // Auto-close mobile drawer on desktop resize & refresh layout only on width/orientation change
+  // (Prevents iOS Safari bottom URL bar collapse/expand from triggering ScrollTrigger resize jitter)
+  let lastWindowWidth = window.innerWidth;
   window.addEventListener(
     'resize',
     () => {
-      if (window.innerWidth > 1024) {
+      const currentWidth = window.innerWidth;
+      if (currentWidth > 1024) {
         closeMobileMenu();
       }
-      if (typeof ScrollTrigger !== 'undefined') {
-        ScrollTrigger.refresh();
+      if (currentWidth !== lastWindowWidth) {
+        lastWindowWidth = currentWidth;
+        if (typeof ScrollTrigger !== 'undefined') {
+          ScrollTrigger.refresh();
+        }
       }
     },
     { passive: true }
   );
+
+  window.addEventListener('orientationchange', () => {
+    setTimeout(() => {
+      if (typeof ScrollTrigger !== 'undefined') {
+        ScrollTrigger.refresh();
+      }
+    }, 250);
+  });
 
   // Section Observer for Active Navigation
   const observedSections = document.querySelectorAll('section[id]');
@@ -429,7 +445,7 @@ document.addEventListener('DOMContentLoaded', () => {
     );
 
     // Subtle natural tilt parallax on mouse movement
-    if (!isTouchDevice) {
+    if (!isTouchDevice && supportsHover) {
       portraitSection.addEventListener('mousemove', (e) => {
         const xOffset = (e.clientX / window.innerWidth - 0.5) * 18;
         const yOffset = (e.clientY / window.innerHeight - 0.5) * 14;
@@ -580,9 +596,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Start with a large base cycle time so rewinding backwards immediately works smoothly
     carouselTween.totalTime(32 * 100);
 
-    // Pause on hover so user can easily inspect and click photos
-    carouselTrack.addEventListener('mouseenter', () => carouselTween.pause());
-    carouselTrack.addEventListener('mouseleave', () => carouselTween.play());
+    // Pause on hover only on fine-pointer devices (prevents sticky hover pause on iOS touch)
+    if (supportsHover) {
+      carouselTrack.addEventListener('mouseenter', () => carouselTween.pause());
+      carouselTrack.addEventListener('mouseleave', () => carouselTween.play());
+    }
 
     // Interactive Prev / Next controls
     if (carouselNext) {
@@ -593,7 +611,7 @@ document.addEventListener('DOMContentLoaded', () => {
           duration: 0.55,
           ease: 'power2.out',
           onComplete: () => {
-            if (!carouselTrack.matches(':hover')) {
+            if (!supportsHover || !carouselTrack.matches(':hover')) {
               carouselTween.play();
             }
           },
@@ -609,7 +627,7 @@ document.addEventListener('DOMContentLoaded', () => {
           duration: 0.55,
           ease: 'power2.out',
           onComplete: () => {
-            if (!carouselTrack.matches(':hover')) {
+            if (!supportsHover || !carouselTrack.matches(':hover')) {
               carouselTween.play();
             }
           },
@@ -753,6 +771,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     lightbox.classList.add('open');
     lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
     if (lenis) lenis.stop();
   }
 
@@ -761,6 +780,7 @@ document.addEventListener('DOMContentLoaded', () => {
     lightbox.classList.remove('open');
     lightbox.setAttribute('aria-hidden', 'true');
     lbContent.innerHTML = '';
+    document.body.style.overflow = '';
     if (lenis) lenis.start();
   }
 
